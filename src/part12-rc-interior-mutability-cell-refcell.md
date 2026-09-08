@@ -75,7 +75,7 @@ pub fn main() {
 fn demo_cell(c: &mut Callbacks) {
     {
         let count = Cell::new(0);
-        // อีกครั้ง เราต้องย้ายความเจ้าของของ `count` เข้าไปใน closure สภาพแวดล้อม
+        // อีกครั้ง เราต้องย้ายความเป็นเจ้าของของ `count` เข้าไปใน closure สภาพแวดล้อม
         c.register(move |val| {
             // ในนี้ ทั้งหมดที่เรามีคือ shared reference ของสภาพแวดล้อมของเรา แต่นั่นก็ดีพอแล้ว
             // สำหรับ `get` และ `set` ของเซลล์! ณ รันไทม์ `Cell` จะเกือบถูก
