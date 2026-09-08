@@ -59,11 +59,11 @@ In this case, Rust could figure out automatically that we need an `i32` (because
 
 ```rust
             Ok(num) => {
-                vec.push(num);
+                vec.push(num)
             },
             // We don't care about the particular error, so we ignore it with a `_`.
             Err(_) => {
-                println!("What did I say about numbers?");
+                println!("What did I say about numbers?")
             },
         }
     }

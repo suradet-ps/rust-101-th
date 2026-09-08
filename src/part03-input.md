@@ -59,11 +59,11 @@ fn read_vec() -> Vec<i32> {
 
 ```rust
             Ok(num) => {
-                vec.push(num);
+                vec.push(num)
             },
             // เราไม่ได้สนใจข้อผิดพลาดเฉพาะเจาะจง ดังนั้นเราจึงละเลยมันด้วย `_`
             Err(_) => {
-                println!("What did I say about numbers?");
+                println!("What did I say about numbers?")
             },
         }
     }

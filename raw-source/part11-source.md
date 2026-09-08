@@ -66,7 +66,7 @@ impl Callbacks {
             // `Box` is a smart pointer: In particular, we can use it as if it were a normal
             // reference, and use `*` to get to its contents. Then we obtain a mutable reference
             // to these contents, because we call a `FnMut`.
-            (&mut **callback)(val);
+            (&mut *callback)(val);
             // Just like it is the case with normal references, this typically happens implicitly
             // with smart pointers, so we can also directly call the function. Try removing the
             // `&mut *`.

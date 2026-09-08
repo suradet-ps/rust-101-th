@@ -78,7 +78,11 @@ One deviation from upstream is intentional and documented: the upstream
 `part10` exercise links to `part05.html#section-6`, a pycco-generated
 target that does not exist in the mdbook build - the Thai edition fixes
 the target to `part05-clone.html#ตัวเลขขนาดใหญ-big-numbers` so every
-link resolves.
+link resolves. The code itself is byte-identical to the upstream
+`RalfJung/rust-101` sources with two intentional renderings: exercise
+lines that upstream marks `/*@@*/` appear as `unimplemented!()` (the
+official workspace form), and the C++ examples that upstream keeps in
+block comments are shown as `cpp` code blocks (parts 04 and 06).
 
 </details>
 
@@ -97,7 +101,9 @@ One stack, zero custom JS, several quiet helpers.
 - **Verifies** - `scripts/verify-translation.ps1` diffs every code
   block (comments stripped), heading level, and link target against
   `raw-source/` - the English baseline converted from upstream
-  `RalfJung/rust-101` - byte-exact or it does not pass.
+  `RalfJung/rust-101` - byte-exact or it does not pass. The baseline
+  is generated from the upstream `src/partXX.rs` files; the book's
+  code is byte-identical to upstream (see the notes below).
 - **Checks** - `scripts/check-links.ps1` walks the built book and
   resolves every anchor link against real heading ids - 161 of them,
   all reachable.
