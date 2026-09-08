@@ -91,8 +91,8 @@ fn read_vec() -> Vec<i32> {
 ```rust
 fn print_number_or_nothing(n: NumberOrNothing) {
     match n {
-        Nothing => println!("ตัวเลขคือ: <ไม่มีค่า>"),
-        Number(n) => println!("ตัวเลขคือ: {}", n),
+        Nothing => println!("The number is: <nothing>"),
+        Number(n) => println!("The number is: {}", n),
     };
 }
 ```

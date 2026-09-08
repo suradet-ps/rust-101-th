@@ -1,4 +1,4 @@
-# Rust-101 (Thai Edition)
+# rust-101-th
 
 ```
 ██████╗ ██╗   ██╗ ██████╗████████╗██╗ ██████╗ ██╗
@@ -6,29 +6,36 @@
 ██████╔╝██║   ██║███████╗   ██║   ██║██║   ██║██║
 ██╔══██╗██║   ██║╚════██║   ██║   ██║██║   ██║██║
 ██║  ██║╚██████╔╝██████╔╝   ██║   ██║╚██████╔╝██║
-╚═╝  ╚═╝ ╚═════╝ ╚═════╝   ╚═╝╚═╝ ╚═════╝ ╚═╝
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝    ╚═╝   ╚═╝ ╚═════╝ ╚═╝
 ```
 
 ---
 
 ## ◆ PULSE
 
-Rust has good English textbooks; what it lacks is a textbook in the
-language a learner grew up with. This is a Thai translation and
-adaptation of "Rust-101" by Ralf Jung - from fundamental concepts to
-hands-on practice, built on mdBook so it reads as a web book with no
-installation at all. Thai learners get a reference that speaks their
-language, with credit to the original carried at every step and the
-same license kept.
+[![GitHub Pages](https://img.shields.io/badge/Pages-live-2ea44f)](https://suradet-ps.github.io/rust-101-th/)
+[![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg)](#-anatomy)
 
-| Translated ▣ | mdBook ▣ | CC BY-SA ▣ | Free to read ▣ |
+Rust has a first ownership, and a first tutorial - rust-101-th is the
+Thai bridge to that exact moment. This is the complete Thai translation
+of the `Rust-101` tutorial: 17 parts built with mdbook, terminology
+locked by a single glossary, and every code block byte-identical to the
+original (only the comments inside code are translated). The links are
+checked against the built book (161 anchors), the structure mirrors the
+upstream repo part-for-part, and the license travels with the text.
+Built for the Thai-speaking student of Rust:
+[suradet-ps.github.io/rust-101-th](https://suradet-ps.github.io/rust-101-th/).
+
+| แปลครบ 17 บท ▣ | Glossary ▣ | ลิงก์ 161/161 ▣ | Build ผ่าน ▣ |
 |---|---|---|---|
 
-*The book - translate, adapt, publish - is built and open to
-extension.*
+*v1.0.0 - translation, glossary, verification, and the static build
+are all sealed.*
 
-> Translated and adapted from Rust-101 by Ralf Jung, released under
-> CC BY-SA 4.0 like the original.
+> Built with mdbook 0.5 + Markdown, translated from
+> [RalfJung/rust-101](https://github.com/RalfJung/rust-101), verified by
+> script and rendered as static HTML - a tutorial with the pages on the
+> page.
 >
 > **suradet-ps**, artifact keeper
 
@@ -36,24 +43,42 @@ extension.*
 
 ## ◆ IGNITION
 
-One install, one server.
+One runtime, three commands.
 
 ```
-⟫ cargo install mdbook
 ⟫ git clone https://github.com/suradet-ps/rust-101-th.git
 ⟫ cd rust-101-th
-⟫ mdbook build
+⟫ cargo install mdbook
+⟫ mdbook serve --open
 ```
 
-The book is generated in `./book` - open `index.html` directly, or
-run `⟫ mdbook serve` and open
-[http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
+
+```
+⟫ mdbook build                                   # static HTML into book/
+⟫ powershell scripts/check-links.ps1             # all anchors in the built book (pwsh on Linux/macOS)
+⟫ powershell scripts/verify-translation.ps1      # byte-exact check vs the raw-source baseline
+```
+
+> On Linux or macOS, run the verification scripts using `pwsh scripts/<script>.ps1`.
+> `verify-translation.ps1` checks against `raw-source/` (the English
+> baseline shipped in this repo) or via `-Orig <path>`.
 
 <details>
-<summary>Prerequisites</summary>
+<summary>Translating a chapter</summary>
 
-- [Rust](https://rustup.rs/) with `cargo` (to install `mdbook`)
-- A browser to read the book
+A chapter is a file: `src/<chapter>.md`, listed in `src/SUMMARY.md`.
+The glossary lives in `GLOSSARY.md` - a term is chosen once and reused
+everywhere. Code blocks keep every statement, identifier, and string
+literal verbatim; only the comments inside code and the prose are
+translated - in the original, the comments are the tutorial.
+Heading anchors follow mdbook's slug rules (Thai tone marks are
+stripped), so anchors are copied from the built HTML, never guessed.
+One deviation from upstream is intentional and documented: the upstream
+`part10` exercise links to `part05.html#section-6`, a pycco-generated
+target that does not exist in the mdbook build - the Thai edition fixes
+the target to `part05-clone.html#ตัวเลขขนาดใหญ-big-numbers` so every
+link resolves.
 
 </details>
 
@@ -61,71 +86,85 @@ run `⟫ mdbook serve` and open
 
 ## ◆ ANATOMY
 
-One book, one original, a translation that keeps its credits.
+One stack, zero custom JS, several quiet helpers.
 
-- **Translates** - every chapter is translated and adapted from
-  "Rust-101" by Ralf Jung - keeping technical terms precise while the
-  explanations read naturally in Thai.
-- **Adapts** - `src/` holds the chapters, `GLOSSARY.md` gathers the
-  vocabulary, `theme/` shapes the mdBook look - the book is organized
-  to read from fundamental concepts to practice.
-- **Builds** - mdBook turns markdown into a web book with search,
-  prev/next navigation, and print support - the familiar docs
-  reading experience.
-- **Credits** - the CC BY-SA 4.0 license is carried by both the
-  original and the translation - every derivative must be shared
-  under the same license, and the attribution is never dropped.
+- **Translates** - the complete tutorial: welcome, introduction (parts
+  00-03), basic Rust (parts 04-10), and advanced Rust (parts 11-16) -
+  Thai prose over untouched code.
+- **Glossaries** - `GLOSSARY.md` locks the vocabulary (ownership =
+  ความเป็นเจ้าของ, borrowing = การยืม, lifetime = อายุขัย), so part
+  sixteen agrees with part four.
+- **Verifies** - `scripts/verify-translation.ps1` diffs every code
+  block (comments stripped), heading level, and link target against
+  `raw-source/` - the English baseline converted from upstream
+  `RalfJung/rust-101` - byte-exact or it does not pass.
+- **Checks** - `scripts/check-links.ps1` walks the built book and
+  resolves every anchor link against real heading ids - 161 of them,
+  all reachable.
+- **Builds** - mdbook renders static HTML into `book/`, zero server
+  runtime, readable offline and searchable by built-in static index.
+- **Licenses** - CC BY-SA 4.0, inherited from upstream, with the
+  LICENSE file shipped beside the text.
 
 ---
 
 ## ◆ RITUALS
 
-**The core ceremony** - reading the first chapter:
+**The core ceremony** - the translation pass:
 
-1. Open the book - on GitHub Pages or through `mdbook serve` on your
-   own machine.
-2. Read the first chapter: Rust's fundamentals, explained in Thai.
-3. Open the glossary when a term trips you - the vocabulary, complete
-   in one page.
-4. When you find a typo or a smoother phrasing, send a PR back - this
-   edition grows with every helper.
+1. Open a chapter in `src/`. The English baseline sits in
+   `raw-source/` (converted from upstream `RalfJung/rust-101`'s
+   `src/partXX.rs` files) - structure is a contract.
+2. Translate the prose and the code comments; keep every statement,
+   identifier, and string literal as the original wrote it.
+3. Consult `GLOSSARY.md` for every term that already has a canon. New
+   terms get proposed in the glossary first.
+4. Build, verify, check. The book builds clean, the diff is byte-exact,
+   and the anchors resolve.
 
-**The ceremony of the credit** - this translation stands on the
-original's shoulders: the author's name, the source link, and the
-same license are written into the README wherever the work is
-referenced - building on it means naming its roots.
+**The ceremony of the anchor** - mdbook slugs strip Thai tone marks
+from Thai headings. Anchors are read from the built HTML, written into
+the source, and re-verified - a guessed anchor is a broken link waiting
+to happen.
 
-**The ceremony of mdBook** - a textbook about code should be built
-with a developer's tool: one build, one `book/` folder, and a book
-that opens on any machine.
+**The ceremony of the code block** - in the original, the comments ARE
+the tutorial, so a translated comment is not a regression - but a
+translated identifier, string literal, or statement is. The verifier
+strips comments and compares the rest byte-for-byte; the verifier is
+the conscience of the repo.
 
 ---
 
 ## ◆ ECHOES
 
-**Where this book is heading**
+**Where this artifact is heading**
 
 ```
-translate ▸ chapters translated and adapted from the original ──────── ▸ sealed
-build     ▸ mdBook: build + serve ──────────────────────────────────── ▸ sealed
-publish   ▸ GitHub Pages with a deploy workflow ─────────────────────── ▸ sealed
-extend    ▸ glossary and new chapters - open to contribution ────────── ▸ open
+P1 ▸ SUMMARY + welcome, introduction (parts 00-03) ──────────────────── ▸ sealed
+P2 ▸ basic Rust (parts 04-10) ────────────────────────────────────────── ▸ sealed
+P3 ▸ advanced Rust (parts 11-16) ─────────────────────────────────────── ▸ sealed
+P4 ▸ glossary, license, link verification, mdbook build, CI deploy ───── ▸ sealed
 ```
 
-**Raising the artifact** - fork, branch, fix the wording or improve
-the phrasing, and open a pull request - every edit helps Thai
-learners everywhere. Open an issue first to discuss larger changes.
+**Raising the artifact** - the honest path lives in `GLOSSARY.md`
+(term canon), `scripts/` (the verification gate), and `book.toml`
+(book config). New chapters follow the frontmatter-free contract of
+the SUMMARY. Open an issue first to discuss a change.
 
-**Status** - CI checks every push and deploys the book to GitHub
-Pages automatically. [Watch the workflow](.github/workflows).
+**Status** - on every change: `mdbook build` must pass, the
+translation verifier must report byte-exact code across all 17
+chapters, and the link checker must report `ALL ANCHOR LINKS OK`.
+[Watch the gates](scripts).
 
 ---
 
 ```
   ─────────────────────────────────────────
-   A textbook in the language you grew up in
-   is a textbook you finish.
+   Rust มี ownership ครั้งแรกของมัน
+   ทุกหนังสือมีหน้าแรกของมัน
   ─────────────────────────────────────────
 ```
 
-Released under [CC BY-SA 4.0](LICENSE), like the original.
+Translated from the [Rust-101](https://github.com/RalfJung/rust-101)
+tutorial by [Ralf Jung](https://github.com/RalfJung), which is licensed
+under [CC BY-SA 4.0](LICENSE).

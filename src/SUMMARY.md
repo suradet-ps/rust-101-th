@@ -27,5 +27,3 @@
 - [ส่วนที่ 14: Slices, อาร์เรย์ (Arrays), External Dependencies](part14-slices-arrays-external-dependencies.md)
 - [ส่วนที่ 15: Mutex, ความสามารถในการแก้ไขภายใน (ต่อ), RwLock, Sync](part15-mutex-interior-mutability-rwlock-sync.md)
 - [ส่วนที่ 16: Unsafe Rust, Drop](part16-unsafe-rust-drop.md)
-
-# Additional material

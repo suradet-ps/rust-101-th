@@ -4,9 +4,14 @@ authors = ["Suradet Pratomsak"]
 language = "th"
 description = "Rust-101 คู่มือสอนภาษา Rust ฉบับภาษาไทย เรียนรู้ตั้งแต่พื้นฐานจนถึงขั้นสูง แบบลงมือทำจริง"
 
+[build]
+build-dir = "book"
+create-missing = false
+
 [output.html]
 site-url = "/rust-101-th/"
-git-repository-url = "https://github.com/suradet-ps/rust-101-th"
+git-repository-url = "https://github.com/suradet-ps/rust-101-th/tree/main/src"
+edit-url-template = "https://github.com/suradet-ps/rust-101-th/edit/main/{path}"
 additional-css = ["theme/custom.css"]
 default-theme = "rust"
 preferred-dark-theme = "ayu"
