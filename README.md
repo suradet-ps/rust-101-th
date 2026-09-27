@@ -1,20 +1,13 @@
 # rust-101-th
 
-```
-██████╗ ██╗   ██╗ ██████╗████████╗         ██╗ ██████╗ ██╗
-██╔══██╗██║   ██║██╔════╝╚══██╔══╝         ██║██╔═══██╗██║
-██████╔╝██║   ██║███████╗   ██║   █████╗   ██║██║   ██║██║
-██╔══██╗██║   ██║╚════██║   ██║   ╚════╝   ██║██║   ██║██║
-██║  ██║╚██████╔╝██████╔╝   ██║            ██║╚██████╔╝██║
-╚═╝  ╚═╝ ╚═════╝ ╚═════╝    ╚═╝            ╚═╝ ╚═════╝ ╚═╝
-```
+[![Deploy](https://github.com/suradet-ps/rust-101-th/actions/workflows/docs.yml/badge.svg)](https://github.com/suradet-ps/rust-101-th/actions/workflows/docs.yml)
+[![GitHub Pages](https://img.shields.io/badge/Pages-live-2ea44f)](https://suradet-ps.github.io/rust-101-th/)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/suradet-ps/rust-101-th/issues)
 
 ---
 
 ## ◆ PULSE
-
-[![GitHub Pages](https://img.shields.io/badge/Pages-live-2ea44f)](https://suradet-ps.github.io/rust-101-th/)
-[![License](https://img.shields.io/badge/license-CC%20BY--SA%204.0-blue.svg)](#-anatomy)
 
 Rust has a first ownership, and a first tutorial - rust-101-th is the
 Thai bridge to that exact moment. This is the complete Thai translation
